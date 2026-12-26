@@ -32,7 +32,7 @@ case "$DIGEST" in
   *) echo "$REPO: asset $NAME has no sha256 digest in the API" >&2; exit 1 ;;
 esac
 
-sed -i '' \
+/usr/bin/sed -i '' \
   -e "s#^\(  version \)\".*\"#\1\"$VERSION\"#" \
   -e "s#^\(  sha256 \)\".*\"#\1\"$SHA\"#" \
   -e "s#\(releases/assets/\)[0-9]*#\1$ID#" \
