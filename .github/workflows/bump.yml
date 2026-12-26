@@ -1,0 +1,37 @@
+# Reusable only (workflow_call): an app repo calls this when it publishes a
+# release. No push/PR triggers, so a fork cannot run anything on our runners.
+name: Bump cask
+
+on:
+  workflow_call:
+    inputs:
+      cask:
+        required: true
+        type: string
+    secrets:
+      tap_deploy_key:
+        required: true
+
+jobs:
+  bump:
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 5
+    permissions:
+      contents: read # the caller's own private release
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: atomicdude-org/homebrew-tap
+          ref: main
+          ssh-key: ${{ secrets.tap_deploy_key }}
+      - name: Bump and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASK: ${{ inputs.cask }}
+        run: |
+          scripts/bump-cask.sh "$CASK"
+          git diff --quiet && exit 0
+          git -c user.name=cask-bot -c user.email=cask-bot@users.noreply.github.com \
+              -c commit.gpgsign=false commit -am "$CASK: bump"
+          git pull --rebase
+          git push
