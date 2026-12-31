@@ -20,13 +20,38 @@ jobs:
       contents: read
     uses: atomicdude-org/homebrew-tap/.github/workflows/bump.yml@main
     with:
-      cask: valise # forked-secretive | notch-hider
+      cask: valise # notch-hider | bayokeep; forked-secretive: see below
     secrets:
       tap_deploy_key: ${{ secrets.TAP_DEPLOY_KEY }}
 ```
 
-`TAP_DEPLOY_KEY` is the private half of a deploy key with write access to this
-repo only.
+Attach the DMG before publishing the release, since the bump reads it from
+there. The cask must already exist here.
+
+`TAP_DEPLOY_KEY` is the private half of this repo's `tap-bump` deploy key,
+which can write to this repo only. Set it as an Actions secret in each app
+repo: organization secrets don't reach private repos on the free plan.
+
+### When CI publishes the release
+
+The file above never runs for a release that a workflow publishes with its own
+`GITHUB_TOKEN`: GitHub starts no workflow from events that token causes. Call
+`bump.yml` from the release workflow instead, as a last job after the one that
+uploads the DMG. `secretive` does this in its `release.yml`:
+
+```yaml
+  bump-cask:
+    needs: build
+    permissions:
+      contents: read
+    uses: atomicdude-org/homebrew-tap/.github/workflows/bump.yml@main
+    with:
+      cask: forked-secretive
+    secrets:
+      tap_deploy_key: ${{ secrets.TAP_DEPLOY_KEY }}
+```
+
+A draft that CI creates and a person publishes is fine with the first form.
 
 ## By hand
 
