@@ -1,21 +1,21 @@
 # Released from a private repo: downloading needs a GitHub token, read at
 # install time from /run/agenix/github-release-read-token. See README.md.
 # Bumped by .github/workflows/bump.yml when a release is published.
-cask "nanazip" do
+cask "valise" do
   token_path = "/run/agenix/github-release-read-token"
   gh_token = File.exist?(token_path) ? File.read(token_path).strip : ""
 
-  version "1.0.1"
-  sha256 "e779dc70467fe1d5d7353282da40e71daaf4ac148069fd260c6c2ddf05829b5c"
+  version "1.1.2"
+  sha256 "6ceae7124756687e0cc9a7f60f809bb8bb34db9371d2a931c3af78afc5927b1c"
 
-  # asset: NanaZip-1.0.1.dmg
-  url "https://api.github.com/repos/atomicdude-org/mac-7zip/releases/assets/634381515",
+  # asset: Valise-1.1.2.dmg
+  url "https://api.github.com/repos/atomicdude-org/valise/releases/assets/980498274",
       header: ["Authorization: Bearer #{gh_token}", "Accept: application/octet-stream"]
-  name "NanaZip"
-  desc "7-Zip based archive manager"
-  homepage "https://github.com/atomicdude-org/mac-7zip"
+  name "Valise"
+  desc "Archive manager based on NanaZip and 7-Zip"
+  homepage "https://github.com/atomicdude-org/valise"
 
-  depends_on :macos
+  depends_on macos: ">= :sonoma"
 
-  app "NanaZip.app"
+  app "Valise.app"
 end

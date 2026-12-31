@@ -20,7 +20,7 @@ jobs:
       contents: read
     uses: atomicdude-org/homebrew-tap/.github/workflows/bump.yml@main
     with:
-      cask: nanazip # forked-secretive | notch-hider
+      cask: valise # forked-secretive | notch-hider
     secrets:
       tap_deploy_key: ${{ secrets.TAP_DEPLOY_KEY }}
 ```
@@ -31,5 +31,5 @@ repo only.
 ## By hand
 
 ```sh
-scripts/bump-cask.sh nanazip
+scripts/bump-cask.sh valise
 ```
