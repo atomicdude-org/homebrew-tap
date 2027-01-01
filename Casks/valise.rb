@@ -5,11 +5,11 @@ cask "valise" do
   token_path = "/run/agenix/github-release-read-token"
   gh_token = File.exist?(token_path) ? File.read(token_path).strip : ""
 
-  version "1.1.2"
-  sha256 "6ceae7124756687e0cc9a7f60f809bb8bb34db9371d2a931c3af78afc5927b1c"
+  version "1.2.0"
+  sha256 "2f1076c1bb86b67235ebe610721c66e91b6cb9f2f0dd6aa75e98d11c5fdfed8a"
 
-  # asset: Valise-1.1.2.dmg
-  url "https://api.github.com/repos/atomicdude-org/valise/releases/assets/980498274",
+  # asset: Valise-1.2.0.dmg
+  url "https://api.github.com/repos/atomicdude-org/valise/releases/assets/986496450",
       header: ["Authorization: Bearer #{gh_token}", "Accept: application/octet-stream"]
   name "Valise"
   desc "Archive manager based on NanaZip and 7-Zip"
